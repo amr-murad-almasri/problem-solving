@@ -1,16 +1,14 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-       snew=list(s)
-       tnew=list(t)
-       r=0
-       for i in range(len(s)):
-        if snew[i] in tnew:
-            r+=1
-            tnew.remove(snew[i])
+       
+        if len(s) != len(t):
+            return False
 
-       if r == len(s) and r==len(t) :
-        return True 
-       else:
-        return False
-
-        
+        count={}
+        for ch in s :
+            count[ch]=count.get(ch,0)+1
+        for ch in t:
+            if count.get(ch,0)==0:
+                return False 
+            count[ch]-=1
+        return True
